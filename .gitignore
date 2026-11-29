@@ -37,3 +37,7 @@ supabase/003_pro_addon.sql
 
 # Vite / TS build info
 node_modules/.tmp/
+
+# AI agent tooling — tidak masuk repo publik.
+.agents/
+AGENTS.md
