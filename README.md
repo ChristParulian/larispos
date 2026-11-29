@@ -74,29 +74,17 @@ berjalan dalam mode demo dengan data contoh lokal.
 ## Menghubungkan Supabase
 
 1. Buat project di [Supabase](https://supabase.com/dashboard).
-2. Buka **SQL Editor**, lalu jalankan file migrasi di folder
-   `supabase/` secara berurutan:
-   - `001_free_core.sql`: skema database, RLS, dan fungsi transaksi
-   - `002_seed_12_produk.sql`: 12 produk contoh
-   - `004_tahap2_auth.sql`: login dan peran pengguna
-   - `006_satuan.sql`: daftar satuan produk
-   - `007_transaksi_batal.sql`: pembatalan transaksi
-   - `009_ubah_transaksi.sql`: ubah transaksi dalam 24 jam
-   - `011_tambah_email_profil.sql`: kolom email di profil pengguna
-   - `012_sinkron_email_profil.sql`: sinkronisasi email profil
-   - `013_tambah_stok.sql`: fungsi tambah stok
-   - `014_batasi_kelola_produk_owner.sql`: kelola produk, kategori, dan satuan hanya owner
-   - `015_ubah_email_langsung.sql`: ganti email langsung dari Profil Saya, tanpa link konfirmasi
-   - `016_owner_perbaiki_akun.sql`: owner perbaiki email dan kata sandi pengguna lain dari aplikasi
-   - `017_pengaturan_toko.sql`: pengaturan toko (nama toko dan logo)
-   - `019_opname.sql`: koreksi stok satu produk (opname) dengan alasan wajib
+2. Buka **SQL Editor**, lalu jalankan `supabase/supabase.sql`
+   SEKALI pada project kosong. File itu berisi seluruh skema
+   database (tabel, RLS, fungsi, trigger) termasuk 12 produk
+   contoh. Jangan dijalankan dua kali pada project yang sama.
 3. Salin `.env.example` menjadi `.env`, lalu isi dari
    **Project Settings → API**:
    - `VITE_SUPABASE_URL`: Project URL
    - `VITE_SUPABASE_ANON_KEY`: anon / publishable key
 4. Jalankan ulang `npm run dev`.
 
-Detail skema dan urutan migrasi tersedia di
+Detail skema tersedia di
 [`supabase/README.md`](supabase/README.md).
 
 ## Deploy ke Vercel
@@ -141,11 +129,7 @@ larispos/
 │                     LoginPage, PenggunaPage, ProfilSayaPage,
 │                     UbahTransaksiPage, AturUlangSandiPage,
 │                     PengaturanTokoPage
-├── supabase/         Migrasi SQL (001 core, 002 seed, 004 auth, 006 satuan,
-│                     007 batal, 009 ubah, 011 email, 012 sinkron email,
-│                     013 tambah stok, 014 owner kelola, 015 email langsung,
-│                     016 owner perbaiki akun, 017 pengaturan toko,
-│                     019 opname)
+├── supabase/         Skema database lengkap (supabase.sql) + README
 ├── vercel.json       SPA rewrite
 └── .env.example      Template environment variables
 ```
